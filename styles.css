@@ -911,6 +911,11 @@ html[data-theme="dark"] .icon-moon {
   margin-bottom: 18px;
 }
 
+.activity-head .text-link {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .activity-head h3 {
   margin: 0;
   font-size: 18px;

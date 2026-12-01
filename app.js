@@ -272,13 +272,17 @@ function renderHeatmap({ weeks, gridEl, monthsEl, readoutEl, prefix, noun }) {
   });
 
   let lastMonth = "";
+  let lastLabeledCol = -4;
   weeks.forEach((week, colIdx) => {
     const labelCell = document.createElement("span");
-    const firstDay = week[0]?.date;
-    if (firstDay) {
-      const m = monthFmt.format(new Date(firstDay + "T00:00:00Z"));
-      if (m !== lastMonth && colIdx < weeks.length - 1) {
-        labelCell.textContent = m;
+    const sampleDay = week[week.length - 1]?.date || week[0]?.date;
+    if (sampleDay) {
+      const m = monthFmt.format(new Date(sampleDay + "T00:00:00Z"));
+      if (m !== lastMonth) {
+        if (colIdx - lastLabeledCol >= 3 && colIdx < weeks.length - 2) {
+          labelCell.textContent = m;
+          lastLabeledCol = colIdx;
+        }
         lastMonth = m;
       }
     }
@@ -353,6 +357,14 @@ async function initActivityCharts() {
   }
 }
 
+function wireDialogDismiss(dialog, closeBtn, dismissBtn) {
+  closeBtn?.addEventListener("click", () => dialog.close());
+  dismissBtn?.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+
 function initProjectDialog() {
   const dialog = document.getElementById("project-dialog");
   if (!dialog) return;
@@ -394,11 +406,7 @@ function initProjectDialog() {
     btn.addEventListener("click", () => openProject(btn.dataset.openProject));
   });
 
-  closeBtn?.addEventListener("click", () => dialog.close());
-  dismissBtn?.addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
-  });
+  wireDialogDismiss(dialog, closeBtn, dismissBtn);
 }
 
 function initResumeDialog() {
@@ -436,10 +444,12 @@ function initResumeDialog() {
     btn?.addEventListener("click", () => dialog.showModal());
   });
 
-  closeBtn?.addEventListener("click", () => dialog.close());
-  dismissBtn?.addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
+  wireDialogDismiss(dialog, closeBtn, dismissBtn);
+  dialog.addEventListener("close", () => {
+    if (pdfFrame) pdfFrame.setAttribute("src", "about:blank");
+    const defaultTab = dialog.querySelector('[data-resume-tab="formatted"]');
+    if (defaultTab) setActiveTab(defaultTab.parentElement, defaultTab);
+    switchTab("formatted");
   });
 }
 
