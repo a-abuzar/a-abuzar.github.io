@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abuzar A. — Software &amp; Interfaces</title>
+  <meta
+    name="description"
+    content="Portfolio of Abuzar A., a computer science student building practical AI apps, browser tools, and simple, human-friendly interfaces."
+  />
+  <meta property="og:title" content="Abuzar A. — Software &amp; Interfaces" />
+  <meta
+    property="og:description"
+    content="Practical AI tools, browser extensions, and software built for clarity and speed."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://a-abuzar.github.io/" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1d1f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fbfbfd' font-family='system-ui, sans-serif' font-size='28' font-weight='600'%3EA.%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#work">Skip to work</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">Abuzar A.</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#approach">Tools</a>
+        <a href="#contact">Contact</a>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch color theme"
+          title="Switch color theme"
+        >
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-label">Dark</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <p class="eyebrow reveal">Coimbatore &middot; Computer Science</p>
+      <h1 class="hero-title reveal">
+        Software that feels obvious once you use it.
+      </h1>
+      <p class="hero-lead reveal">
+        I'm Abuzar. I build practical AI apps and everyday tools: voice intake for clinics, search by meaning, and small utilities that stay out of your way.
+      </p>
+      <div class="hero-actions reveal">
+        <a class="btn-primary" href="#work">See selected work</a>
+        <div class="hero-links">
+          <a href="https://github.com/a-abuzar" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+          <a href="https://linkedin.com/in/a-abuzar" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+          <a href="https://leetcode.com/a-abuzar" target="_blank" rel="noopener noreferrer">LeetCode &#8599;</a>
+          <a href="mailto:abuzarwh@gmail.com">Mail</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section container">
+      <div class="section-head reveal">
+        <span class="section-kicker">Selected Work</span>
+        <h2 class="section-title">Things I've built to solve real bottlenecks.</h2>
+        <p class="section-subtitle">
+          Every card below lets you try a small piece of how the project behaves. Open any project for the full story.
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- 01 Flagship: VaidyaSetu -->
+        <article class="card card-featured reveal" data-project="vaidya-setu">
+          <div class="card-featured-copy">
+            <div class="card-meta">
+              <span class="index-num">01</span>
+              <span>Healthcare &middot; Smart India Hackathon 2026</span>
+            </div>
+            <h3>VaidyaSetu</h3>
+            <p class="card-desc">
+              A voice-first patient intake kiosk for Indian AYUSH clinics. Patients talk through their symptoms in Hindi, Tamil, or English, and doctors get organized case notes and urgent symptom alerts before the visit.
+            </p>
+            <p class="stack-line">Next.js &middot; TypeScript &middot; Hono &middot; Drizzle &middot; Sarvam AI &middot; Gemini</p>
+            <div class="card-actions">
+              <button type="button" class="btn-subtle" data-open-project="vaidya-setu">Read details</button>
+              <a class="text-link" href="https://github.com/a-abuzar/vaidya-setu" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+            </div>
+          </div>
+
+          <div class="card-demo demo-kiosk" aria-label="Interactive VaidyaSetu multilingual preview">
+            <div class="demo-bar">
+              <span class="demo-caption">Try clinic language</span>
+              <div class="segmented" role="tablist" aria-label="Kiosk language">
+                <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-lang="en">English</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-lang="hi">हिन्दी</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-lang="ta">தமிழ்</button>
+              </div>
+            </div>
+
+            <div class="kiosk-stage">
+              <div class="kiosk-bubble">
+                <span class="mini-label">Patient voice input</span>
+                <p id="kiosk-spoken">"Mild fever and body ache for three days, worse in the evening."</p>
+              </div>
+              <div class="kiosk-summary">
+                <span class="mini-label">Doctor preview</span>
+                <div class="summary-rows">
+                  <div><span>Chief complaint</span><strong id="kiosk-complaint">Fever &amp; body ache</strong></div>
+                  <div><span>Duration</span><strong id="kiosk-duration">3 days</strong></div>
+                  <div><span>Red-flag check</span><strong id="kiosk-alert">Routine OPD</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 JetBrains Mono for Chrome -->
+        <article class="card reveal" data-project="jetbrains-mono">
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="index-num">02</span>
+              <span>Browser Extension</span>
+            </div>
+            <h3>JetBrains Mono for Chrome</h3>
+            <p class="card-desc">
+              Replaces messy fallback code fonts across websites with JetBrains Mono. All font weights are bundled offline, with coding ligatures, per-site rules, and zero tracking.
+            </p>
+          </div>
+
+          <div class="card-demo demo-font" aria-label="Interactive code font comparison">
+            <div class="demo-bar">
+              <span class="demo-caption">Font preview</span>
+              <div class="segmented" role="tablist" aria-label="Font toggle">
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-font="fallback">Fallback</button>
+                <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-font="jbm">JetBrains</button>
+              </div>
+            </div>
+            <pre class="code-specimen is-jbm" id="font-specimen"><code>const diff = (a, b) =&gt; a !== b;
+return diff(0, 1); // 0 vs O</code></pre>
+          </div>
+
+          <div class="card-footer">
+            <p class="stack-line">JavaScript &middot; CSS &middot; Chrome Manifest V3</p>
+            <div class="card-actions">
+              <button type="button" class="btn-subtle" data-open-project="jetbrains-mono">Read details</button>
+              <a class="text-link" href="https://github.com/a-abuzar/JetBrains-Mono-For-Chrome" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 Whims -->
+        <article class="card reveal" data-project="whims">
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="index-num">03</span>
+              <span>Windows Desktop Utility</span>
+            </div>
+            <h3>Whims</h3>
+            <p class="card-desc">
+              A dictionary utility that stays quietly in the Windows system tray. Highlight any word anywhere on screen and press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> to see its meaning beside your cursor.
+            </p>
+          </div>
+
+          <div class="card-demo demo-whims" aria-label="Interactive Whims lookup preview">
+            <div class="demo-bar">
+              <span class="demo-caption">Click word or keycap</span>
+              <button type="button" class="shortcut-btn" id="whims-trigger" aria-expanded="true">
+                <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>D</kbd>
+              </button>
+            </div>
+            <div class="whims-stage">
+              <p class="whims-sentence">
+                Good tools feel
+                <button type="button" class="word-highlight" id="whims-word">ephemeral</button>
+                until you notice you never look up words in a browser tab anymore.
+              </p>
+              <div class="whims-popup is-open" id="whims-popup" role="region" aria-label="Definition popup">
+                <div class="whims-popup-head">
+                  <strong>ephemeral</strong>
+                  <span>adj.</span>
+                </div>
+                <p>Lasting for a very short time; passing quickly.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <p class="stack-line">Python &middot; CustomTkinter &middot; NLTK &middot; PyInstaller</p>
+            <div class="card-actions">
+              <button type="button" class="btn-subtle" data-open-project="whims">Read details</button>
+              <a class="text-link" href="https://github.com/a-abuzar/whims" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 OccuSearch -->
+        <article class="card reveal" data-project="occusearch">
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="index-num">04</span>
+              <span>Semantic &amp; Voice Search</span>
+            </div>
+            <h3>OccuSearch</h3>
+            <p class="card-desc">
+              A search engine for India's National Classification of Occupations dataset. Lets users search by plain-language descriptions or voice instead of memorizing official job codes.
+            </p>
+          </div>
+
+          <div class="card-demo demo-search" aria-label="Interactive OccuSearch example">
+            <div class="demo-bar">
+              <span class="demo-caption">Meaning search</span>
+              <div class="segmented" role="tablist" aria-label="Sample queries">
+                <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-query="disaster">Flood relief</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-query="water">Water supply</button>
+              </div>
+            </div>
+            <div class="search-stage">
+              <div class="search-query" id="occu-query">Query: "coordinates emergency transport and flood relief"</div>
+              <div class="search-hit">
+                <span class="nco-code" id="occu-code">NCO 11140300</span>
+                <strong id="occu-title">Director, Disaster Management Services</strong>
+                <span class="hit-sub" id="occu-note">Matched by intent across NCO-2015 records</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <p class="stack-line">Python &middot; Flask &middot; FAISS &middot; Sentence Transformers</p>
+            <div class="card-actions">
+              <button type="button" class="btn-subtle" data-open-project="occusearch">Read details</button>
+              <a class="text-link" href="https://github.com/a-abuzar/occusearch" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 CovScan AI -->
+        <article class="card reveal" data-project="covscan-ai">
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="index-num">05</span>
+              <span>Medical Imaging Web App</span>
+            </div>
+            <h3>CovScan AI</h3>
+            <p class="card-desc">
+              A chest CT scan screening web app for COVID-19. Checks whether an uploaded image is actually a CT scan before classifying it, paired with a clean interface for viewing model metrics.
+            </p>
+          </div>
+
+          <div class="card-demo demo-covscan" aria-label="Interactive CovScan two-step verification preview">
+            <div class="demo-bar">
+              <span class="demo-caption">Two-step check</span>
+              <div class="segmented" role="tablist" aria-label="Upload sample">
+                <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-scan="ct">CT Scan</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-scan="invalid">Other Photo</button>
+              </div>
+            </div>
+            <div class="pipeline-steps" id="covscan-steps">
+              <div class="pipe-step is-pass" id="pipe-step-1">
+                <span>Step 1 &middot; Scan Validation</span>
+                <strong id="pipe-status-1">Valid chest CT image</strong>
+              </div>
+              <div class="pipe-step is-pass" id="pipe-step-2">
+                <span>Step 2 &middot; Screening Model</span>
+                <strong id="pipe-status-2">Classified &amp; metrics logged</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <p class="stack-line">PyTorch &middot; FastAPI &middot; React &middot; TypeScript</p>
+            <div class="card-actions">
+              <button type="button" class="btn-subtle" data-open-project="covscan-ai">Read details</button>
+              <a class="text-link" href="https://github.com/a-abuzar/covscan-ai" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="archive-block reveal">
+        <div class="archive-head">
+          <h3>More Projects</h3>
+          <span>Earlier &amp; experimental systems</span>
+        </div>
+        <div class="archive-list">
+          <div class="archive-row">
+            <div class="archive-main">
+              <strong>KMRL Induction Planner</strong>
+              <p>Daily train scheduling prototype for Kochi Metro Rail with conflict checks and what-if simulations.</p>
+            </div>
+            <div class="archive-meta">
+              <span>Python &middot; FastAPI &middot; OR-Tools &middot; React</span>
+              <div class="archive-links">
+                <button type="button" class="btn-link" data-open-project="kmrl-uio">Details</button>
+                <a href="https://github.com/a-abuzar/kmrl-uio" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="archive-row">
+            <div class="archive-main">
+              <strong>PauliZero</strong>
+              <p>Turns Boolean logic expressions into step-by-step quantum gate diagrams in the browser.</p>
+            </div>
+            <div class="archive-meta">
+              <span>TypeScript &middot; React &middot; Express</span>
+              <div class="archive-links">
+                <button type="button" class="btn-link" data-open-project="paulizero">Details</button>
+                <a href="https://github.com/a-abuzar/paulizero" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach" class="section section-tinted">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">How I Build</span>
+          <h2 class="section-title">Simple systems, clear interfaces, useful defaults.</h2>
+        </div>
+
+        <div class="principles-grid reveal">
+          <div class="principle">
+            <h3>Start with the human bottleneck</h3>
+            <p>Whether it is a busy clinic or looking up a word mid-sentence, software works best when it removes steps instead of adding them.</p>
+          </div>
+          <div class="principle">
+            <h3>Keep what matters</h3>
+            <p>Fast load times, keyboard-friendly flows, and fewer moving parts beat bloated menus and extra clicks.</p>
+          </div>
+          <div class="principle">
+            <h3>Respect privacy and offline speed</h3>
+            <p>Tools like Whims and JetBrains Mono for Chrome run locally with zero tracking because everyday utilities should feel reliable.</p>
+          </div>
+        </div>
+
+        <div class="tools-grid reveal">
+          <div class="tool-group">
+            <h4>Languages</h4>
+            <p>Python, TypeScript, JavaScript, C++, SQL</p>
+          </div>
+          <div class="tool-group">
+            <h4>Web &amp; Interfaces</h4>
+            <p>React, Next.js, Tailwind CSS, FastAPI, Hono</p>
+          </div>
+          <div class="tool-group">
+            <h4>AI &amp; Search</h4>
+            <p>PyTorch, FAISS, Sentence Transformers, NLTK, OR-Tools</p>
+          </div>
+          <div class="tool-group">
+            <h4>Data &amp; Shipping</h4>
+            <p>PostgreSQL, Drizzle ORM, Cloudflare Workers, Git</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section container contact-section">
+      <div class="contact-card reveal">
+        <span class="section-kicker">Contact</span>
+        <h2 class="contact-title">Let's build something thoughtful.</h2>
+        <p class="contact-desc">
+          Open to interesting engineering projects, internships, and conversations around AI and product design.
+        </p>
+        <div class="contact-actions">
+          <button type="button" class="btn-primary" id="copy-email" data-email="abuzarwh@gmail.com">
+            <span id="copy-email-label">Copy abuzarwh@gmail.com</span>
+          </button>
+          <a class="btn-secondary" href="mailto:abuzarwh@gmail.com">Open mail app</a>
+        </div>
+        <div class="contact-links">
+          <a href="https://github.com/a-abuzar" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+          <a href="https://linkedin.com/in/a-abuzar" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+          <a href="https://leetcode.com/a-abuzar" target="_blank" rel="noopener noreferrer">LeetCode &#8599;</a>
+        </div>
+      </div>
+
+      <blockquote class="closing-quote reveal">
+        "The most personal is the most creative."
+        <cite>Martin Scorsese</cite>
+      </blockquote>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Abuzar A.</span>
+      <span>Plain HTML, CSS, and JavaScript</span>
+    </div>
+  </footer>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-panel">
+      <div class="dialog-top">
+        <span class="dialog-kicker" id="dialog-kicker">Project</span>
+        <button type="button" class="dialog-close" id="dialog-close" aria-label="Close details">&times;</button>
+      </div>
+      <h2 id="dialog-title">Project Title</h2>
+      <p class="dialog-summary" id="dialog-summary"></p>
+
+      <div class="dialog-sections">
+        <div>
+          <h3>The problem</h3>
+          <p id="dialog-problem"></p>
+        </div>
+        <div>
+          <h3>How it works</h3>
+          <ul id="dialog-highlights"></ul>
+        </div>
+        <div>
+          <h3>Built with</h3>
+          <p class="dialog-stack" id="dialog-stack"></p>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <a class="btn-primary" id="dialog-repo" href="https://github.com/a-abuzar" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a>
+        <button type="button" class="btn-secondary" id="dialog-dismiss">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
