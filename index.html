@@ -6,12 +6,12 @@
   <title>Abuzar A. — Software &amp; Interfaces</title>
   <meta
     name="description"
-    content="Portfolio of Abuzar A., a computer science student building practical AI apps, browser tools, and simple, human-friendly interfaces."
+    content="Portfolio of Abuzar A., a computer science student building practical software tools, browser utilities, and clean, human-friendly interfaces."
   />
   <meta property="og:title" content="Abuzar A. — Software &amp; Interfaces" />
   <meta
     property="og:description"
-    content="Practical AI tools, browser extensions, and software built for clarity and speed."
+    content="Practical software tools, utilities, and interfaces built for clarity and speed."
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://a-abuzar.github.io/" />
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -36,7 +36,8 @@
       <a class="brand" href="#top">Abuzar A.</a>
       <nav class="nav" aria-label="Primary">
         <a href="#work">Work</a>
-        <a href="#approach">Tools</a>
+        <a href="#activity">Activity</a>
+        <a href="#resume">Resume</a>
         <a href="#contact">Contact</a>
         <button
           type="button"
@@ -60,15 +61,16 @@
 
   <main id="top">
     <section class="hero container">
-      <p class="eyebrow reveal">Coimbatore &middot; Computer Science</p>
+      <p class="eyebrow reveal">Computer Science &middot; Software &amp; Interfaces</p>
       <h1 class="hero-title reveal">
         Software that feels obvious once you use it.
       </h1>
       <p class="hero-lead reveal">
-        I'm Abuzar. I build practical AI apps and everyday tools: voice intake for clinics, search by meaning, and small utilities that stay out of your way.
+        I'm Abuzar. I build software tools, everyday utilities, and interfaces made to stay out of your way. Simple systems, quiet speed, and clear behavior.
       </p>
       <div class="hero-actions reveal">
         <a class="btn-primary" href="#work">See selected work</a>
+        <button type="button" class="btn-secondary" id="hero-view-resume">View resume</button>
         <div class="hero-links">
           <a href="https://github.com/a-abuzar" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
           <a href="https://linkedin.com/in/a-abuzar" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
@@ -81,9 +83,9 @@
     <section id="work" class="section container">
       <div class="section-head reveal">
         <span class="section-kicker">Selected Work</span>
-        <h2 class="section-title">Things I've built to solve real bottlenecks.</h2>
+        <h2 class="section-title">Tools built to remove real bottlenecks.</h2>
         <p class="section-subtitle">
-          Every card below lets you try a small piece of how the project behaves. Open any project for the full story.
+          Try a small piece of how each tool behaves right inside its card, or open the details for the full story.
         </p>
       </div>
 
@@ -97,7 +99,7 @@
             </div>
             <h3>VaidyaSetu</h3>
             <p class="card-desc">
-              A voice-first patient intake kiosk for Indian AYUSH clinics. Patients talk through their symptoms in Hindi, Tamil, or English, and doctors get organized case notes and urgent symptom alerts before the visit.
+              A voice-first patient intake kiosk for Indian AYUSH clinics. Patients speak in Hindi, Tamil, or English, and doctors always receive structured case notes in English before the consultation.
             </p>
             <p class="stack-line">Next.js &middot; TypeScript &middot; Hono &middot; Drizzle &middot; Sarvam AI &middot; Gemini</p>
             <div class="card-actions">
@@ -108,7 +110,7 @@
 
           <div class="card-demo demo-kiosk" aria-label="Interactive VaidyaSetu multilingual preview">
             <div class="demo-bar">
-              <span class="demo-caption">Try clinic language</span>
+              <span class="demo-caption">Patient language</span>
               <div class="segmented" role="tablist" aria-label="Kiosk language">
                 <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-lang="en">English</button>
                 <button type="button" class="seg-btn" role="tab" aria-selected="false" data-lang="hi">हिन्दी</button>
@@ -122,11 +124,11 @@
                 <p id="kiosk-spoken">"Mild fever and body ache for three days, worse in the evening."</p>
               </div>
               <div class="kiosk-summary">
-                <span class="mini-label">Doctor preview</span>
+                <span class="mini-label">Doctor preview (English)</span>
                 <div class="summary-rows">
                   <div><span>Chief complaint</span><strong id="kiosk-complaint">Fever &amp; body ache</strong></div>
                   <div><span>Duration</span><strong id="kiosk-duration">3 days</strong></div>
-                  <div><span>Red-flag check</span><strong id="kiosk-alert">Routine OPD</strong></div>
+                  <div><span>Red-flag check</span><strong id="kiosk-alert" class="alert-routine">Routine OPD</strong></div>
                 </div>
               </div>
             </div>
@@ -142,7 +144,7 @@
             </div>
             <h3>JetBrains Mono for Chrome</h3>
             <p class="card-desc">
-              Replaces messy fallback code fonts across websites with JetBrains Mono. All font weights are bundled offline, with coding ligatures, per-site rules, and zero tracking.
+              Replaces messy fallback code fonts across websites with JetBrains Mono. Bundles every weight offline, supports coding ligatures and per-site rules, and collects zero data.
             </p>
           </div>
 
@@ -154,8 +156,11 @@
                 <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-font="jbm">JetBrains</button>
               </div>
             </div>
-            <pre class="code-specimen is-jbm" id="font-specimen"><code>const diff = (a, b) =&gt; a !== b;
-return diff(0, 1); // 0 vs O</code></pre>
+            <div class="code-specimen is-jbm" id="font-specimen" role="region" aria-label="Code font sample">
+              <div class="code-line">const ok = (a, b) =&gt; a !== b;</div>
+              <div class="code-line">return ok(0, 1); // 0 vs O</div>
+            </div>
+            <div class="font-caption" id="font-caption">JetBrains Mono &middot; ligatures &amp; slashed zero</div>
           </div>
 
           <div class="card-footer">
@@ -176,7 +181,7 @@ return diff(0, 1); // 0 vs O</code></pre>
             </div>
             <h3>Whims</h3>
             <p class="card-desc">
-              A dictionary utility that stays quietly in the Windows system tray. Highlight any word anywhere on screen and press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> to see its meaning beside your cursor.
+              A dictionary utility that runs in the Windows system tray. Highlight any word anywhere on screen and press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> to read its meaning beside your cursor.
             </p>
           </div>
 
@@ -191,14 +196,19 @@ return diff(0, 1); // 0 vs O</code></pre>
               <p class="whims-sentence">
                 Good tools feel
                 <button type="button" class="word-highlight" id="whims-word">ephemeral</button>
-                until you notice you never look up words in a browser tab anymore.
+                until you stop opening tabs for definitions.
               </p>
-              <div class="whims-popup is-open" id="whims-popup" role="region" aria-label="Definition popup">
-                <div class="whims-popup-head">
-                  <strong>ephemeral</strong>
-                  <span>adj.</span>
+              <div class="whims-slot">
+                <div class="whims-popup is-open" id="whims-popup" role="region" aria-label="Definition popup">
+                  <div class="whims-popup-head">
+                    <strong>ephemeral</strong>
+                    <span>adj.</span>
+                  </div>
+                  <p>Lasting for a very short time; passing quickly.</p>
                 </div>
-                <p>Lasting for a very short time; passing quickly.</p>
+                <div class="whims-idle" id="whims-idle" aria-hidden="true">
+                  Highlight a word and press Ctrl + Shift + D to preview definition
+                </div>
               </div>
             </div>
           </div>
@@ -221,7 +231,7 @@ return diff(0, 1); // 0 vs O</code></pre>
             </div>
             <h3>OccuSearch</h3>
             <p class="card-desc">
-              A search engine for India's National Classification of Occupations dataset. Lets users search by plain-language descriptions or voice instead of memorizing official job codes.
+              A search engine for India's National Classification of Occupations dataset. Lets people search by plain-language descriptions or voice instead of memorizing official job codes.
             </p>
           </div>
 
@@ -234,7 +244,7 @@ return diff(0, 1); // 0 vs O</code></pre>
               </div>
             </div>
             <div class="search-stage">
-              <div class="search-query" id="occu-query">Query: "coordinates emergency transport and flood relief"</div>
+              <div class="search-query" id="occu-query">Query: "coordinates flood relief and emergency transport"</div>
               <div class="search-hit">
                 <span class="nco-code" id="occu-code">NCO 11140300</span>
                 <strong id="occu-title">Director, Disaster Management Services</strong>
@@ -261,7 +271,7 @@ return diff(0, 1); // 0 vs O</code></pre>
             </div>
             <h3>CovScan AI</h3>
             <p class="card-desc">
-              A chest CT scan screening web app for COVID-19. Checks whether an uploaded image is actually a CT scan before classifying it, paired with a clean interface for viewing model metrics.
+              A chest CT scan screening web app for COVID-19. Checks whether an uploaded image is actually a CT scan before classifying it, paired with a browser interface for viewing metrics.
             </p>
           </div>
 
@@ -276,11 +286,11 @@ return diff(0, 1); // 0 vs O</code></pre>
             <div class="pipeline-steps" id="covscan-steps">
               <div class="pipe-step is-pass" id="pipe-step-1">
                 <span>Step 1 &middot; Scan Validation</span>
-                <strong id="pipe-status-1">Valid chest CT image</strong>
+                <strong id="pipe-status-1">Valid chest CT</strong>
               </div>
               <div class="pipe-step is-pass" id="pipe-step-2">
                 <span>Step 2 &middot; Screening Model</span>
-                <strong id="pipe-status-2">Classified &amp; metrics logged</strong>
+                <strong id="pipe-status-2">Screened &amp; logged</strong>
               </div>
             </div>
           </div>
@@ -298,7 +308,7 @@ return diff(0, 1); // 0 vs O</code></pre>
       <div class="archive-block reveal">
         <div class="archive-head">
           <h3>More Projects</h3>
-          <span>Earlier &amp; experimental systems</span>
+          <span>Earlier systems work</span>
         </div>
         <div class="archive-list">
           <div class="archive-row">
@@ -314,91 +324,153 @@ return diff(0, 1); // 0 vs O</code></pre>
               </div>
             </div>
           </div>
-
-          <div class="archive-row">
-            <div class="archive-main">
-              <strong>PauliZero</strong>
-              <p>Turns Boolean logic expressions into step-by-step quantum gate diagrams in the browser.</p>
-            </div>
-            <div class="archive-meta">
-              <span>TypeScript &middot; React &middot; Express</span>
-              <div class="archive-links">
-                <button type="button" class="btn-link" data-open-project="paulizero">Details</button>
-                <a href="https://github.com/a-abuzar/paulizero" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <section id="approach" class="section section-tinted">
+    <section id="activity" class="section section-tinted">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-kicker">How I Build</span>
-          <h2 class="section-title">Simple systems, clear interfaces, useful defaults.</h2>
+          <span class="section-kicker">Activity</span>
+          <h2 class="section-title">Shipping code and practicing problem solving.</h2>
+          <p class="section-subtitle">
+            Synced automatically from GitHub and LeetCode over the past 12 months. Hover or focus any square to inspect a day.
+          </p>
         </div>
 
-        <div class="principles-grid reveal">
-          <div class="principle">
-            <h3>Start with the human bottleneck</h3>
-            <p>Whether it is a busy clinic or looking up a word mid-sentence, software works best when it removes steps instead of adding them.</p>
-          </div>
-          <div class="principle">
-            <h3>Keep what matters</h3>
-            <p>Fast load times, keyboard-friendly flows, and fewer moving parts beat bloated menus and extra clicks.</p>
-          </div>
-          <div class="principle">
-            <h3>Respect privacy and offline speed</h3>
-            <p>Tools like Whims and JetBrains Mono for Chrome run locally with zero tracking because everyday utilities should feel reliable.</p>
-          </div>
-        </div>
+        <div class="activity-grid reveal">
+          <article class="activity-card">
+            <div class="activity-head">
+              <div>
+                <h3>GitHub Contributions</h3>
+                <p class="activity-stat" id="gh-summary">Loading contribution history...</p>
+              </div>
+              <a class="text-link" href="https://github.com/a-abuzar" target="_blank" rel="noopener noreferrer">@a-abuzar &#8599;</a>
+            </div>
+            <div class="heatmap-scroll">
+              <div class="heatmap-months" id="gh-months" aria-hidden="true"></div>
+              <div class="heatmap-grid" id="gh-heatmap" role="grid" aria-label="GitHub contribution chart"></div>
+            </div>
+            <div class="activity-foot">
+              <span class="day-readout" id="gh-readout">Hover a day to see contributions</span>
+              <div class="legend" aria-hidden="true">
+                <span>Less</span>
+                <i class="cell gh-l0"></i>
+                <i class="cell gh-l1"></i>
+                <i class="cell gh-l2"></i>
+                <i class="cell gh-l3"></i>
+                <i class="cell gh-l4"></i>
+                <span>More</span>
+              </div>
+            </div>
+          </article>
 
-        <div class="tools-grid reveal">
-          <div class="tool-group">
-            <h4>Languages</h4>
-            <p>Python, TypeScript, JavaScript, C++, SQL</p>
-          </div>
-          <div class="tool-group">
-            <h4>Web &amp; Interfaces</h4>
-            <p>React, Next.js, Tailwind CSS, FastAPI, Hono</p>
-          </div>
-          <div class="tool-group">
-            <h4>AI &amp; Search</h4>
-            <p>PyTorch, FAISS, Sentence Transformers, NLTK, OR-Tools</p>
-          </div>
-          <div class="tool-group">
-            <h4>Data &amp; Shipping</h4>
-            <p>PostgreSQL, Drizzle ORM, Cloudflare Workers, Git</p>
-          </div>
+          <article class="activity-card">
+            <div class="activity-head">
+              <div>
+                <h3>LeetCode Submissions</h3>
+                <p class="activity-stat" id="lc-summary">Loading submission history...</p>
+              </div>
+              <a class="text-link" href="https://leetcode.com/a-abuzar" target="_blank" rel="noopener noreferrer">@a-abuzar &#8599;</a>
+            </div>
+            <div class="heatmap-scroll">
+              <div class="heatmap-months" id="lc-months" aria-hidden="true"></div>
+              <div class="heatmap-grid" id="lc-heatmap" role="grid" aria-label="LeetCode submission chart"></div>
+            </div>
+            <div class="activity-foot">
+              <span class="day-readout" id="lc-readout">Hover a day to see submissions</span>
+              <div class="legend" aria-hidden="true">
+                <span>Less</span>
+                <i class="cell lc-l0"></i>
+                <i class="cell lc-l1"></i>
+                <i class="cell lc-l2"></i>
+                <i class="cell lc-l3"></i>
+                <i class="cell lc-l4"></i>
+                <span>More</span>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="activity-updated reveal" id="activity-updated"></p>
+      </div>
+    </section>
+
+    <section id="resume" class="section container">
+      <div class="resume-banner reveal">
+        <div class="resume-copy">
+          <span class="section-kicker">Resume</span>
+          <h2 class="section-title">Background, coursework, and technical stack.</h2>
+          <p class="section-subtitle">
+            B.E. Computer Science (AI &amp; ML, 2024&ndash;2028). View a formatted summary inline or download the PDF directly.
+          </p>
+        </div>
+        <div class="resume-actions">
+          <button type="button" class="btn-primary" id="open-resume-btn">View resume</button>
+          <a class="btn-secondary" href="assets/Abuzar_A_Resume.pdf" download="Abuzar_A_Resume.pdf">Download PDF</a>
+        </div>
+      </div>
+
+      <div class="principles-grid reveal">
+        <div class="principle">
+          <h3>Start with the human bottleneck</h3>
+          <p>Whether it is a busy clinic or looking up a word mid-sentence, software works best when it removes steps instead of adding them.</p>
+        </div>
+        <div class="principle">
+          <h3>Keep what matters</h3>
+          <p>Fast load times, keyboard-friendly flows, and fewer moving parts beat bloated menus and extra clicks.</p>
+        </div>
+        <div class="principle">
+          <h3>Respect privacy and offline speed</h3>
+          <p>Tools like Whims and JetBrains Mono for Chrome run locally with zero tracking because everyday utilities should feel reliable.</p>
+        </div>
+      </div>
+
+      <div class="tools-grid reveal">
+        <div class="tool-group">
+          <h4>Languages</h4>
+          <p>Python, TypeScript, JavaScript, C++, Java, SQL</p>
+        </div>
+        <div class="tool-group">
+          <h4>Web &amp; Interfaces</h4>
+          <p>React, Next.js, Tailwind CSS, FastAPI, Hono</p>
+        </div>
+        <div class="tool-group">
+          <h4>AI &amp; Search</h4>
+          <p>PyTorch, FAISS, Sentence Transformers, NLTK, OR-Tools</p>
+        </div>
+        <div class="tool-group">
+          <h4>Data &amp; Shipping</h4>
+          <p>PostgreSQL, Drizzle ORM, Cloudflare Workers, Git</p>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="section container contact-section">
-      <div class="contact-card reveal">
-        <span class="section-kicker">Contact</span>
-        <h2 class="contact-title">Let's build something thoughtful.</h2>
-        <p class="contact-desc">
-          Open to interesting engineering projects, internships, and conversations around AI and product design.
-        </p>
-        <div class="contact-actions">
-          <button type="button" class="btn-primary" id="copy-email" data-email="abuzarwh@gmail.com">
-            <span id="copy-email-label">Copy abuzarwh@gmail.com</span>
-          </button>
-          <a class="btn-secondary" href="mailto:abuzarwh@gmail.com">Open mail app</a>
+    <section id="contact" class="section section-tinted contact-section">
+      <div class="container">
+        <div class="contact-card reveal">
+          <span class="section-kicker">Contact</span>
+          <h2 class="contact-title">Let's build something thoughtful.</h2>
+          <p class="contact-desc">
+            Open to engineering internships, practical tool building, and conversations around software design.
+          </p>
+          <div class="contact-actions">
+            <button type="button" class="btn-primary" id="copy-email" data-email="abuzarwh@gmail.com">
+              <span id="copy-email-label">Copy abuzarwh@gmail.com</span>
+            </button>
+            <a class="btn-secondary" href="mailto:abuzarwh@gmail.com">Open mail app</a>
+          </div>
+          <div class="contact-links">
+            <a href="https://github.com/a-abuzar" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+            <a href="https://linkedin.com/in/a-abuzar" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+            <a href="https://leetcode.com/a-abuzar" target="_blank" rel="noopener noreferrer">LeetCode &#8599;</a>
+          </div>
         </div>
-        <div class="contact-links">
-          <a href="https://github.com/a-abuzar" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
-          <a href="https://linkedin.com/in/a-abuzar" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
-          <a href="https://leetcode.com/a-abuzar" target="_blank" rel="noopener noreferrer">LeetCode &#8599;</a>
-        </div>
-      </div>
 
-      <blockquote class="closing-quote reveal">
-        "The most personal is the most creative."
-        <cite>Martin Scorsese</cite>
-      </blockquote>
+        <blockquote class="closing-quote reveal">
+          "The most personal is the most creative."
+          <cite>Martin Scorsese</cite>
+        </blockquote>
+      </div>
     </section>
   </main>
 
@@ -409,7 +481,8 @@ return diff(0, 1); // 0 vs O</code></pre>
     </div>
   </footer>
 
-  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+  <!-- Project Details Dialog -->
+  <dialog class="sheet-dialog" id="project-dialog" aria-labelledby="dialog-title">
     <div class="dialog-panel">
       <div class="dialog-top">
         <span class="dialog-kicker" id="dialog-kicker">Project</span>
@@ -436,6 +509,131 @@ return diff(0, 1); // 0 vs O</code></pre>
       <div class="dialog-footer">
         <a class="btn-primary" id="dialog-repo" href="https://github.com/a-abuzar" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a>
         <button type="button" class="btn-secondary" id="dialog-dismiss">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Resume Viewer Dialog -->
+  <dialog class="sheet-dialog resume-dialog" id="resume-dialog" aria-labelledby="resume-dialog-title">
+    <div class="dialog-panel">
+      <div class="dialog-top">
+        <div>
+          <span class="dialog-kicker">Resume</span>
+          <h2 id="resume-dialog-title">Abuzar A.</h2>
+        </div>
+        <div class="resume-modal-controls">
+          <div class="segmented" role="tablist" aria-label="Resume view mode">
+            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-resume-tab="formatted">Clean view</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-resume-tab="pdf">PDF file</button>
+          </div>
+          <button type="button" class="dialog-close" id="resume-close" aria-label="Close resume">&times;</button>
+        </div>
+      </div>
+
+      <div class="resume-view-pane is-active" id="resume-formatted-pane">
+        <div class="resume-sheet">
+          <p class="resume-contact-line">
+            <a href="mailto:abuzarwh@gmail.com">abuzarwh@gmail.com</a> &middot;
+            <a href="https://linkedin.com/in/a-abuzar" target="_blank" rel="noopener noreferrer">linkedin.com/in/a-abuzar</a> &middot;
+            <a href="https://github.com/a-abuzar" target="_blank" rel="noopener noreferrer">github.com/a-abuzar</a> &middot;
+            <a href="https://leetcode.com/a-abuzar" target="_blank" rel="noopener noreferrer">leetcode.com/a-abuzar</a>
+          </p>
+
+          <div class="resume-sec">
+            <h3>Education</h3>
+            <div class="resume-entry">
+              <div class="resume-entry-top">
+                <strong>Sri Krishna College of Technology</strong>
+                <span>Aug. 2024 &ndash; May 2028 (Expected)</span>
+              </div>
+              <p class="resume-sub">Bachelor of Engineering in Computer Science (AI &amp; ML) &middot; CGPA: 7.5 (Semester 4)</p>
+            </div>
+            <div class="resume-entry">
+              <div class="resume-entry-top">
+                <strong>Sri Vijay Vidyalaya Matriculation Higher Secondary School</strong>
+                <span>June 2022 &ndash; March 2024</span>
+              </div>
+              <p class="resume-sub">Higher Secondary Certificate (HSC) &middot; Aggregate: 89%</p>
+            </div>
+          </div>
+
+          <div class="resume-sec">
+            <h3>Projects</h3>
+            <div class="resume-entry">
+              <div class="resume-entry-top">
+                <strong>Whims: Offline-First Windows Dictionary Tool</strong>
+                <span>Aug. 2026</span>
+              </div>
+              <p class="resume-sub">Python, CustomTkinter, NLTK, PyInstaller</p>
+              <ul>
+                <li>Built a lightweight system tray utility for instant offline dictionary lookups.</li>
+                <li>Added global hotkey support across Windows applications using <code>keyboard</code> and <code>pyperclip</code>.</li>
+                <li>Designed a clean borderless popup window near the cursor using CustomTkinter.</li>
+              </ul>
+            </div>
+
+            <div class="resume-entry">
+              <div class="resume-entry-top">
+                <strong>OccuSearch: AI-Enabled Semantic Search for NCO</strong>
+                <span>Aug. 2025</span>
+              </div>
+              <p class="resume-sub">Python, Flask, FAISS, Sentence Transformers</p>
+              <ul>
+                <li>Built a natural-language retrieval engine for India's NCO-2015 occupation codes.</li>
+                <li>Indexed official occupation descriptions using sentence embeddings to match queries by meaning.</li>
+                <li>Replaced rigid keyword searches with ranked similarity retrieval and voice query input.</li>
+              </ul>
+            </div>
+
+            <div class="resume-entry">
+              <div class="resume-entry-top">
+                <strong>KMRL Unified Intelligence Operator</strong>
+                <span>Sept. 2025 &ndash; Nov. 2025</span>
+              </div>
+              <p class="resume-sub">Python, React, OR-Tools</p>
+              <ul>
+                <li>Led a team building a train scheduling prototype for Kochi Metro Rail Limited.</li>
+                <li>Implemented fleet induction optimization and conflict detection across maintenance constraints.</li>
+                <li>Added what-if simulations to evaluate fleet availability and scheduling scenarios.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="resume-sec">
+            <h3>Relevant Coursework</h3>
+            <ul class="resume-compact-list">
+              <li><strong>CS50P: Introduction to Programming with Python</strong> (Harvard/edX) &mdash; file I/O, unit testing, and Python fundamentals.</li>
+              <li><strong>Systematic Program Design</strong> (UBC/edX) &mdash; structured program design and testable software architecture.</li>
+              <li><strong>Data Structures &amp; Algorithms</strong> &mdash; optimized algorithms and data structures implemented in C++.</li>
+              <li><strong>AI &amp; Machine Learning Foundations</strong> &mdash; vector embeddings, retrieval models, and semantic indexing.</li>
+            </ul>
+          </div>
+
+          <div class="resume-sec">
+            <h3>Technical Skills</h3>
+            <p class="resume-skills-line"><strong>Languages:</strong> Python, C++, Java, JavaScript, HTML, CSS, SQL</p>
+            <p class="resume-skills-line"><strong>Tools &amp; Libraries:</strong> React, FastAPI, NumPy, Pandas, Matplotlib, pdfplumber, CustomTkinter, Git, PyInstaller</p>
+            <p class="resume-skills-line"><strong>Design &amp; Languages:</strong> Minimalist UI/UX, Systems Optimization &middot; English, Hindi, Tamil</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="resume-view-pane" id="resume-pdf-pane">
+        <iframe
+          class="resume-pdf-frame"
+          id="resume-pdf-frame"
+          title="Abuzar A. Resume PDF"
+          src="about:blank"
+        ></iframe>
+        <p class="pdf-fallback-note">
+          If your browser does not display embedded PDFs, use <a href="assets/Abuzar_A_Resume.pdf" target="_blank" rel="noopener noreferrer">Open PDF in new tab &#8599;</a>.
+        </p>
+      </div>
+
+      <div class="dialog-footer">
+        <a class="btn-primary" href="assets/Abuzar_A_Resume.pdf" download="Abuzar_A_Resume.pdf">Download PDF</a>
+        <a class="btn-secondary" href="assets/Abuzar_A_Resume.pdf" target="_blank" rel="noopener noreferrer">Open raw PDF &#8599;</a>
+        <button type="button" class="btn-subtle" id="resume-dismiss">Close</button>
       </div>
     </div>
   </dialog>

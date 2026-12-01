@@ -5,11 +5,11 @@ const PROJECTS = {
     summary:
       "A voice-first patient intake kiosk built for Indian AYUSH outpatient clinics.",
     problem:
-      "Many government clinics rely on handwritten paper intake and struggle with language and literacy barriers, slowing down consultations and leaving doctors with incomplete history.",
+      "Many government clinics rely on handwritten paper intake and face language and literacy barriers, slowing down consultations and leaving doctors with incomplete history.",
     highlights: [
       "Greets patients in Hindi, Tamil, or English and walks through structured symptom questions by voice or large touch options.",
-      "Flags urgent emergency patterns right away so high-risk patients are escalated immediately.",
-      "Produces an organized clinical summary for the physician dashboard while keeping full decision authority with the doctor."
+      "Translates and structures spoken intake into consistent English clinical notes for the physician dashboard.",
+      "Flags urgent emergency patterns right away so high-risk patients are escalated immediately."
     ],
     stack: "Next.js · TypeScript · Hono · Drizzle ORM · PostgreSQL · Sarvam AI · Gemini · Clerk · Cloudflare Workers",
     repo: "https://github.com/a-abuzar/vaidya-setu"
@@ -88,21 +88,6 @@ const PROJECTS = {
     ],
     stack: "Python · FastAPI · OR-Tools · React",
     repo: "https://github.com/a-abuzar/kmrl-uio"
-  },
-  paulizero: {
-    kicker: "Visual Logic Compiler",
-    title: "PauliZero",
-    summary:
-      "Converts Boolean logic expressions into step-by-step quantum gate circuit diagrams.",
-    problem:
-      "Understanding how standard Boolean expressions break down into low-level quantum gates is hard from equations alone.",
-    highlights: [
-      "Parses Boolean expressions and decomposes them step by step using CNOT and Rz(0°) gates.",
-      "Renders crisp vector SVG circuit diagrams directly in the browser.",
-      "Built with a typed TypeScript API server and clean React web frontend."
-    ],
-    stack: "TypeScript · React · Vite · Express · Tailwind CSS",
-    repo: "https://github.com/a-abuzar/paulizero"
   }
 };
 
@@ -111,25 +96,28 @@ const KIOSK_SAMPLES = {
     spoken: '"Mild fever and body ache for three days, worse in the evening."',
     complaint: "Fever & body ache",
     duration: "3 days",
-    alert: "Routine OPD"
+    alert: "Routine OPD",
+    urgent: false
   },
   hi: {
-    spoken: '"तीन दिन से हल्का बुखार और बदन दर्द है, शाम को ज़्यादा लगता है।"',
-    complaint: "बुखार और शरीर दर्द",
-    duration: "3 दिन",
-    alert: "सामान्य ओपीडी"
+    spoken: '"कल रात से पेट में दर्द और जलन हो रही है।"',
+    complaint: "Abdominal discomfort",
+    duration: "1 day",
+    alert: "Routine OPD",
+    urgent: false
   },
   ta: {
-    spoken: '"மூன்று நாட்களாக லேசான காய்ச்சல் மற்றும் உடல் வலி உள்ளது."',
-    complaint: "காய்ச்சல், உடல் வலி",
-    duration: "3 நாட்கள்",
-    alert: "வழக்கமான OPD"
+    spoken: '"இன்று காலை முதல் நெஞ்சு இறுக்கமும் தலைச்சுற்றலும் உள்ளது."',
+    complaint: "Chest tightness",
+    duration: "Same day",
+    alert: "Flagged urgent",
+    urgent: true
   }
 };
 
 const OCCU_SAMPLES = {
   disaster: {
-    query: 'Query: "coordinates emergency transport and flood relief"',
+    query: 'Query: "coordinates flood relief and emergency transport"',
     code: "NCO 11140300",
     title: "Director, Disaster Management Services",
     note: "Matched by intent across NCO-2015 records"
@@ -183,7 +171,10 @@ function initKioskDemo() {
       if (spoken) spoken.textContent = sample.spoken;
       if (complaint) complaint.textContent = sample.complaint;
       if (duration) duration.textContent = sample.duration;
-      if (alertEl) alertEl.textContent = sample.alert;
+      if (alertEl) {
+        alertEl.textContent = sample.alert;
+        alertEl.className = sample.urgent ? "alert-urgent" : "alert-routine";
+      }
     });
   });
 }
@@ -191,6 +182,7 @@ function initKioskDemo() {
 function initFontDemo() {
   const buttons = document.querySelectorAll("[data-font]");
   const specimen = document.getElementById("font-specimen");
+  const caption = document.getElementById("font-caption");
 
   buttons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -199,6 +191,11 @@ function initFontDemo() {
       const useJbm = btn.dataset.font === "jbm";
       specimen.classList.toggle("is-jbm", useJbm);
       specimen.classList.toggle("is-fallback", !useJbm);
+      if (caption) {
+        caption.textContent = useJbm
+          ? "JetBrains Mono · ligatures & slashed zero"
+          : "Courier fallback · ligatures off";
+      }
     });
   });
 }
@@ -253,10 +250,107 @@ function initCovScanDemo() {
 
       step1.className = isCt ? "pipe-step is-pass" : "pipe-step is-warn";
       step2.className = isCt ? "pipe-step is-pass" : "pipe-step is-muted";
-      status1.textContent = isCt ? "Valid chest CT image" : "Rejected (not a CT scan)";
-      status2.textContent = isCt ? "Classified & metrics logged" : "Skipped safely";
+      status1.textContent = isCt ? "Valid chest CT" : "Not a CT scan";
+      status2.textContent = isCt ? "Screened & logged" : "Skipped safely";
     });
   });
+}
+
+function renderHeatmap({ weeks, gridEl, monthsEl, readoutEl, prefix, noun }) {
+  if (!gridEl || !monthsEl || !weeks?.length) return;
+  gridEl.innerHTML = "";
+  monthsEl.innerHTML = "";
+  gridEl.style.setProperty("--weeks", String(weeks.length));
+  monthsEl.style.setProperty("--weeks", String(weeks.length));
+
+  const monthFmt = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
+  const dayFmt = new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC"
+  });
+
+  let lastMonth = "";
+  weeks.forEach((week, colIdx) => {
+    const labelCell = document.createElement("span");
+    const firstDay = week[0]?.date;
+    if (firstDay) {
+      const m = monthFmt.format(new Date(firstDay + "T00:00:00Z"));
+      if (m !== lastMonth && colIdx < weeks.length - 1) {
+        labelCell.textContent = m;
+        lastMonth = m;
+      }
+    }
+    monthsEl.appendChild(labelCell);
+
+    week.forEach((day) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `hm-cell ${prefix}-l${day.level ?? 0}`;
+      const prettyDate = dayFmt.format(new Date(day.date + "T00:00:00Z"));
+      const unit = day.count === 1 ? noun.singular : noun.plural;
+      const msg = `${day.count} ${unit} on ${prettyDate}`;
+      btn.setAttribute("aria-label", msg);
+
+      const show = () => {
+        if (readoutEl) readoutEl.textContent = msg;
+      };
+      btn.addEventListener("mouseenter", show);
+      btn.addEventListener("focus", show);
+      btn.addEventListener("click", show);
+      gridEl.appendChild(btn);
+    });
+  });
+}
+
+async function initActivityCharts() {
+  const ghSummary = document.getElementById("gh-summary");
+  const lcSummary = document.getElementById("lc-summary");
+  const updatedEl = document.getElementById("activity-updated");
+
+  try {
+    const res = await fetch("data/activity.json", { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+
+    if (ghSummary && data.github) {
+      ghSummary.textContent = `${data.github.totalContributions} contributions in the last year`;
+      renderHeatmap({
+        weeks: data.github.weeks,
+        gridEl: document.getElementById("gh-heatmap"),
+        monthsEl: document.getElementById("gh-months"),
+        readoutEl: document.getElementById("gh-readout"),
+        prefix: "gh",
+        noun: { singular: "contribution", plural: "contributions" }
+      });
+    }
+
+    if (lcSummary && data.leetcode) {
+      const lc = data.leetcode;
+      lcSummary.textContent = `${lc.totalSolved} solved (${lc.easy} Easy · ${lc.medium} Medium) · ${lc.totalActiveDays} active days`;
+      renderHeatmap({
+        weeks: lc.weeks,
+        gridEl: document.getElementById("lc-heatmap"),
+        monthsEl: document.getElementById("lc-months"),
+        readoutEl: document.getElementById("lc-readout"),
+        prefix: "lc",
+        noun: { singular: "submission", plural: "submissions" }
+      });
+    }
+
+    if (updatedEl && data.updatedAt) {
+      const formatted = new Intl.DateTimeFormat("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+      }).format(new Date(data.updatedAt));
+      updatedEl.textContent = `Last synced ${formatted} via GitHub Actions.`;
+    }
+  } catch {
+    if (ghSummary) ghSummary.textContent = "Contribution chart available on GitHub";
+    if (lcSummary) lcSummary.textContent = "Submission chart available on LeetCode";
+  }
 }
 
 function initProjectDialog() {
@@ -302,11 +396,50 @@ function initProjectDialog() {
 
   closeBtn?.addEventListener("click", () => dialog.close());
   dismissBtn?.addEventListener("click", () => dialog.close());
-
   dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) {
-      dialog.close();
+    if (event.target === dialog) dialog.close();
+  });
+}
+
+function initResumeDialog() {
+  const dialog = document.getElementById("resume-dialog");
+  if (!dialog) return;
+
+  const openers = [
+    document.getElementById("hero-view-resume"),
+    document.getElementById("open-resume-btn")
+  ];
+  const closeBtn = document.getElementById("resume-close");
+  const dismissBtn = document.getElementById("resume-dismiss");
+  const formattedPane = document.getElementById("resume-formatted-pane");
+  const pdfPane = document.getElementById("resume-pdf-pane");
+  const pdfFrame = document.getElementById("resume-pdf-frame");
+  const tabBtns = dialog.querySelectorAll("[data-resume-tab]");
+
+  const switchTab = (tab) => {
+    const isPdf = tab === "pdf";
+    formattedPane?.classList.toggle("is-active", !isPdf);
+    pdfPane?.classList.toggle("is-active", isPdf);
+    if (isPdf && pdfFrame && pdfFrame.getAttribute("src") === "about:blank") {
+      pdfFrame.setAttribute("src", "assets/Abuzar_A_Resume.pdf#view=FitH");
     }
+  };
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setActiveTab(btn.parentElement, btn);
+      switchTab(btn.dataset.resumeTab);
+    });
+  });
+
+  openers.forEach((btn) => {
+    btn?.addEventListener("click", () => dialog.showModal());
+  });
+
+  closeBtn?.addEventListener("click", () => dialog.close());
+  dismissBtn?.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
   });
 }
 
@@ -362,7 +495,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initWhimsDemo();
   initOccuSearchDemo();
   initCovScanDemo();
+  initActivityCharts();
   initProjectDialog();
+  initResumeDialog();
   initCopyEmail();
   initReveal();
 });
